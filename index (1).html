@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Blog — SopadePalabras * WordSoup</title>
+<meta name="description" content="Artículos y consejos sobre palabras en español, juegos de idiomas, y más. / Articles and tips about Spanish words, language games, and more."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ============================================================
+   BLOG BUBBLE BAR — paste this entire <style> block and the
+   HTML at the bottom of EVERY page, just before </body>
+   ============================================================ */
+:root{
+  --mango:#F5A623;--chili:#E8392A;--turq:#1ABCB0;
+  --cream:#FDF8F0;--orange:#F07B2A;--en:#A09D94;
+  --bubble-bg:#fff;
+}
+
+/* ---------- BUBBLE BAR SECTION ---------- */
+.blog-bar-section{
+  background:linear-gradient(180deg,var(--cream) 0%,#FFF3DE 100%);
+  border-top:2px solid var(--mango);
+  padding:2rem 1.5rem 2.5rem;
+}
+.blog-bar-header{
+  text-align:center;
+  margin-bottom:1.5rem;
+}
+.blog-bar-es{
+  font-family:'Fredoka',sans-serif;
+  font-size:24px;font-weight:600;color:var(--chili);
+  margin-bottom:2px;
+}
+.blog-bar-en{
+  font-size:11.5px;color:var(--en);font-style:italic;
+}
+.blog-bubbles{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  justify-content:center;
+  max-width:1100px;
+  margin:0 auto;
+}
+
+/* ---------- INDIVIDUAL BUBBLE CARD ---------- */
+.bubble{
+  background:var(--bubble-bg);
+  border:2px solid #E8E5DC;
+  border-radius:20px;
+  width:190px;
+  overflow:hidden;
+  cursor:pointer;
+  text-decoration:none;
+  display:flex;
+  flex-direction:column;
+  transition:transform .2s, border-color .2s, box-shadow .2s;
+  position:relative;
+}
+.bubble:hover{
+  transform:translateY(-6px) scale(1.03);
+  border-color:var(--mango);
+  box-shadow:0 12px 32px rgba(245,166,35,.22);
+}
+.bubble-img{
+  width:100%;height:110px;
+  object-fit:cover;
+  display:block;
+  border-bottom:2px solid #F0EDE4;
+}
+/* Emoji fallback cover when no real image */
+.bubble-img-placeholder{
+  width:100%;height:110px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:46px;
+  border-bottom:2px solid #F0EDE4;
+}
+.bubble-body{
+  padding:10px 12px 12px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.bubble-tag{
+  font-size:9px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.9px;padding:2px 8px;border-radius:10px;
+  display:inline-block;margin-bottom:5px;align-self:flex-start;
+}
+.bubble-title-es{
+  font-family:'Fredoka',sans-serif;
+  font-size:14px;font-weight:600;
+  color:#2C2A1E;line-height:1.3;
+  margin-bottom:2px;
+}
+.bubble-title-en{
+  font-size:9.5px;color:var(--en);
+  font-style:italic;line-height:1.3;
+  margin-bottom:8px;flex:1;
+}
+.bubble-cta{
+  background:var(--chili);color:#fff;
+  border:none;border-radius:8px;
+  padding:5px 0;width:100%;
+  font-family:'Fredoka',sans-serif;
+  font-size:13px;font-weight:600;
+  cursor:pointer;transition:background .15s;
+  text-align:center;
+  display:block;text-decoration:none;
+}
+.bubble-cta:hover{background:#C72F22;}
+.bubble-cta .cta-en{
+  font-size:8.5px;font-style:italic;
+  font-weight:400;opacity:.85;display:block;
+}
+
+/* Tag color variants */
+.tag-learn{background:#E1F5EE;color:#085041;}
+.tag-game{background:#FAEEDA;color:#854F0B;}
+.tag-culture{background:#FBEAF0;color:#993556;}
+.tag-tips{background:#EEF3FF;color:#3B4FBF;}
+.tag-fun{background:#F3FBDE;color:#3D6B0A;}
+
+@media(max-width:600px){
+  .bubble{width:155px;}
+  .bubble-img,.bubble-img-placeholder{height:90px;}
+}
+@media(max-width:400px){
+  .bubble{width:calc(50% - 7px);}
+}
+</style>
+</head>
+<body>
+
+<!--
+=================================================================
+  COPY EVERYTHING BELOW THIS LINE and paste into every page
+  just before the closing </body> tag.
+  The <style> block above goes in the <head> of each page.
+=================================================================
+-->
+
+<section class="blog-bar-section" aria-label="Blog de SopadePalabras">
+  <div class="blog-bar-header">
+    <div class="blog-bar-es">📖 Del Blog / From the Blog</div>
+    <div class="blog-bar-en">Articles, tips &amp; fun reads about Spanish, words, and language learning</div>
+  </div>
+
+  <div class="blog-bubbles">
+
+    <!-- BUBBLE 1 -->
+    <a href="../blog/10-palabras-espanol.html" class="bubble">
+      <div class="bubble-img-placeholder" style="background:linear-gradient(135deg,#FFF3DE,#FFE0A0);">🔤</div>
+      <div class="bubble-body">
+        <span class="bubble-tag tag-learn">Aprender / Learn</span>
+        <div class="bubble-title-es">10 Palabras Españolas Que Cambiarán Tu Vida</div>
+        <div class="bubble-title-en">10 Spanish Words That Will Change Your Life</div>
+        <span class="bubble-cta">¡Leer! <span class="cta-en">Read now</span></span>
+      </div>
+    </a>
+
+    <!-- BUBBLE 2 -->
+    <a href="../blog/scrabble-espanol.html" class="bubble">
+      <div class="bubble-img-placeholder" style="background:linear-gradient(135deg,#E8F8F6,#B2EDE8);">🎲</div>
+      <div class="bubble-body">
+        <span class="bubble-tag tag-game">Juego / Game</span>
+        <div class="bubble-title-es">Scrabble en Español: Trucos Para Ganar Siempre</div>
+        <div class="bubble-title-en">Spanish Scrabble: Tricks to Always Win</div>
+        <span class="bubble-cta">¡Leer! <span class="cta-en">Read now</span></span>
+      </div>
+    </a>
+
+    <!-- BUBBLE 3 -->
+    <a href="../blog/palabras-mas-largas.html" class="bubble">
+      <div class="bubble-img-placeholder" style="background:linear-gradient(135deg,#FBEAF0,#F7C5D8);">📏</div>
+      <div class="bubble-body">
+        <span class="bubble-tag tag-fun">Curioso / Fun</span>
+        <div class="bubble-title-es">Las Palabras Más Largas del Español — ¡Son Monstruosas!</div>
+        <div class="bubble-title-en">The Longest Words in Spanish — They're Monsters!</div>
+        <span class="bubble-cta">¡Leer! <span class="cta-en">Read now</span></span>
+      </div>
+    </a>
+
+    <!-- BUBBLE 4 -->
+    <a href="../blog/wordle-espanol.html" class="bubble">
+      <div class="bubble-img-placeholder" style="background:linear-gradient(135deg,#F3FBDE,#C8EF88);">🟩</div>
+      <div class="bubble-body">
+        <span class="bubble-tag tag-game">Juego / Game</span>
+        <div class="bubble-title-es">Cómo Ganar Wordle en Español en 3 Intentos</div>
+        <div class="bubble-title-en">How to Win Spanish Wordle in 3 Tries</div>
+        <span class="bubble-cta">¡Leer! <span class="cta-en">Read now</span></span>
+      </div>
+    </a>
+
+    <!-- BUBBLE 5 -->
+    <a href="../blog/adultos-mayores-palabras.html" class="bubble">
+      <div class="bubble-img-placeholder" style="background:linear-gradient(135deg,#EEF3FF,#BDD0FF);">🧓</div>
+      <div class="bubble-body">
+        <span class="bubble-tag tag-tips">Consejos / Tips</span>
+        <div class="bubble-title-es">Juegos de Palabras Para Mantener la Mente Activa a Cualquier Edad</div>
+        <div class="bubble-title-en">Word Games to Keep the Mind Sharp at Any Age</div>
+        <span class="bubble-cta">¡Leer! <span class="cta-en">Read now</span></span>
+      </div>
+    </a>
+
+    <!-- BUBBLE 6 -->
+    <a href="../blog/autism-palabras.html" class="bubble">
+      <div class="bubble-img-placeholder" style="background:linear-gradient(135deg,#FFF3DE,#FFD580);">🌈</div>
+      <div class="bubble-body">
+        <span class="bubble-tag tag-tips">Consejos / Tips</span>
+        <div class="bubble-title-es">Juegos de Letras y Autismo: Una Herramienta Poderosa</div>
+        <div class="bubble-title-en">Letter Games &amp; Autism: A Powerful Learning Tool</div>
+        <span class="bubble-cta">¡Leer! <span class="cta-en">Read now</span></span>
+      </div>
+    </a>
+
+    <!-- BUBBLE 7 -->
+    <a href="../blog/gato-palabras.html" class="bubble">
+      <div class="bubble-img-placeholder" style="background:linear-gradient(135deg,#FBEAF0,#F9A8C9);">🐱</div>
+      <div class="bubble-body">
+        <span class="bubble-tag tag-fun">Curioso / Fun</span>
+        <div class="bubble-title-es">¿Por Qué Los Gatos Se Llaman Gatos? Historia de Palabras de Animales</div>
+        <div class="bubble-title-en">Why Are Cats Called "Gatos"? Animal Word Histories</div>
+        <span class="bubble-cta">¡Leer! <span class="cta-en">Read now</span></span>
+      </div>
+    </a>
+
+    <!-- BUBBLE 8 -->
+    <a href="../blog/comodines-scrabble.html" class="bubble">
+      <div class="bubble-img-placeholder" style="background:linear-gradient(135deg,#E8F8F6,#7FE3D8);">⭐</div>
+      <div class="bubble-body">
+        <span class="bubble-tag tag-game">Juego / Game</span>
+        <div class="bubble-title-es">El Poder Secreto del Comodín: Guía Definitiva</div>
+        <div class="bubble-title-en">The Secret Power of the Wildcard: The Ultimate Guide</div>
+        <span class="bubble-cta">¡Leer! <span class="cta-en">Read now</span></span>
+      </div>
+    </a>
+
+    <!-- BUBBLE 9 -->
+    <a href="../blog/spanglish.html" class="bubble">
+      <div class="bubble-img-placeholder" style="background:linear-gradient(135deg,#FFF3DE,#F9C46B);">🇺🇸🇲🇽</div>
+      <div class="bubble-body">
+        <span class="bubble-tag tag-culture">Cultura / Culture</span>
+        <div class="bubble-title-es">Spanglish: Cuando Dos Idiomas Se Enamoran</div>
+        <div class="bubble-title-en">Spanglish: When Two Languages Fall in Love</div>
+        <span class="bubble-cta">¡Leer! <span class="cta-en">Read now</span></span>
+      </div>
+    </a>
+
+    <!-- BUBBLE 10 -->
+    <a href="../blog/sopa-de-letras-historia.html" class="bubble">
+      <div class="bubble-img-placeholder" style="background:linear-gradient(135deg,#F3FBDE,#AEDE60);">📜</div>
+      <div class="bubble-body">
+        <span class="bubble-tag tag-culture">Cultura / Culture</span>
+        <div class="bubble-title-es">¿Quién Inventó la Sopa de Letras? La Historia Sorprendente</div>
+        <div class="bubble-title-en">Who Invented the Word Search? The Surprising Story</div>
+        <span class="bubble-cta">¡Leer! <span class="cta-en">Read now</span></span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+</body>
+</html>

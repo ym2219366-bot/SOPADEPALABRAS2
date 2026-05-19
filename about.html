@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Banderas de Países Hispanohablantes — SopadePalabras * WordSoup</title>
+<meta name="description" content="Explora las banderas de 25 países hispanohablantes. Haz clic en cualquier bandera para ver datos históricos semanales, enlaces de turismo y vocabulario clave. / Explore flags of 25 Spanish-speaking countries."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{--mango:#F5A623;--chili:#E8392A;--turq:#1ABCB0;--cream:#FDF8F0;--orange:#F07B2A;--en:#A09D94;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito',sans-serif;background:var(--cream);color:#2C2A1E;min-height:100vh;}
+  .en{color:var(--en);font-size:10.5px;font-style:italic;font-weight:400;display:block;margin-top:1px;}
+
+  nav{background:#fff;border-bottom:2px solid var(--mango);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;}
+  .nav-brand{font-family:'Fredoka',sans-serif;font-size:22px;font-weight:600;color:var(--chili);text-decoration:none;display:flex;align-items:center;gap:4px;}
+  .nav-brand .dot{color:var(--turq);}
+  .nav-brand .sub{font-size:13px;color:var(--orange);font-weight:400;}
+  nav ul{list-style:none;display:flex;gap:.6rem;}
+  nav a{font-size:13px;color:#5F5E5A;text-decoration:none;font-weight:600;padding:4px 8px;border-radius:6px;transition:background .15s,color .15s;line-height:1.2;text-align:center;}
+  nav a .nav-en{font-size:9px;color:var(--en);font-style:italic;display:block;}
+  nav a:hover,nav a.active{background:#FFF3DE;color:var(--orange);}
+
+  .page-hero{background:linear-gradient(160deg,#FFF8EE,#FFEFD6 60%,#E8F8F6);padding:1.75rem 1.5rem 1.5rem;text-align:center;border-bottom:1px solid #E8E5DC;}
+  .hero-es-h1{font-family:'Fredoka',sans-serif;font-size:clamp(20px,4vw,30px);font-weight:600;color:var(--chili);margin-bottom:2px;}
+  .hero-en-h1{font-size:13px;color:var(--en);font-style:italic;margin-bottom:6px;}
+  .hero-es-p{font-size:14px;color:#5F5E5A;margin-bottom:2px;}
+  .hero-en-p{font-size:11px;color:var(--en);font-style:italic;margin-bottom:10px;}
+  .week-tag{display:inline-block;background:#E1F5EE;color:#085041;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;min-height:calc(100vh - 220px);}
+  @media(max-width:720px){.layout{grid-template-columns:1fr;}}
+
+  .left-col{background:#fff;border-right:.5px solid #E8E5DC;padding:16px;}
+  .col-hdr-es{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:#5F5E5A;margin-bottom:1px;}
+  .col-hdr-en{font-size:9px;color:var(--en);font-style:italic;margin-bottom:10px;}
+  .search-row{margin-bottom:12px;}
+  .search-row input{width:100%;padding:8px 12px;border-radius:8px;border:1.5px solid #D3D1C7;background:#FAFAF7;color:#2C2A1E;font-family:'Nunito',sans-serif;font-size:13px;outline:none;transition:border-color .2s;}
+  .search-row input:focus{border-color:var(--turq);}
+  .search-row input::placeholder{font-style:italic;}
+  .flags-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;}
+  .flag-card{background:#FAFAF7;border:1.5px solid #E8E5DC;border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;transition:all .15s;}
+  .flag-card:hover,.flag-card.active{border-color:var(--mango);background:#FFF8EE;transform:translateY(-2px);}
+  .flag-emoji{font-size:26px;display:block;margin-bottom:4px;line-height:1;}
+  .flag-name-es{font-size:10px;font-weight:700;color:#2C2A1E;line-height:1.2;}
+  .flag-name-en{font-size:8.5px;color:var(--en);font-style:italic;margin-top:1px;}
+
+  .right-col{background:#F7F4EE;padding:16px;min-height:500px;}
+  .placeholder{text-align:center;padding:48px 16px;color:#B4B2A9;}
+  .placeholder .icon{font-size:40px;margin-bottom:10px;}
+  .placeholder .es-p{font-size:13px;margin-bottom:3px;}
+  .placeholder .en-p{font-size:11px;font-style:italic;color:var(--en);}
+  .facts-hdr{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .facts-flag{font-size:28px;}
+  .facts-name-es{font-family:'Fredoka',sans-serif;font-size:19px;font-weight:600;color:#2C2A1E;line-height:1.1;}
+  .facts-name-en{font-size:10px;color:var(--en);font-style:italic;}
+  .facts-section-lbl-es{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#5F5E5A;margin-bottom:1px;}
+  .facts-section-lbl-en{font-size:8.5px;color:var(--en);font-style:italic;margin-bottom:10px;}
+  .fact-card{background:#fff;border:.5px solid #E8E5DC;padding:12px 14px;margin-bottom:10px;border-left:3px solid var(--mango);}
+  .fact-tag-es{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:3px;}
+  .fact-tag-en{font-size:8.5px;font-style:italic;padding:1px 6px;border-radius:8px;display:inline-block;margin-bottom:5px;margin-left:4px;}
+  .tag-person .fact-tag-es{background:#FBEAF0;color:#993556;}
+  .tag-person .fact-tag-en{background:#FDF3F7;color:#B87090;}
+  .tag-place .fact-tag-es{background:#E1F5EE;color:#085041;}
+  .tag-place .fact-tag-en{background:#EEF9F4;color:#4A9E7E;}
+  .tag-thing .fact-tag-es{background:#FAEEDA;color:#854F0B;}
+  .tag-thing .fact-tag-en{background:#FDF5E8;color:#B87830;}
+  .fact-text-es{font-size:13px;line-height:1.55;color:#2C2A1E;margin-bottom:2px;}
+  .fact-text-en{font-size:10.5px;color:var(--en);font-style:italic;line-height:1.45;margin-bottom:4px;}
+  .fact-year{font-size:10px;color:#B4B2A9;font-weight:600;}
+  .tourism-wrap{margin-top:12px;display:flex;flex-direction:column;gap:2px;}
+  .tourism-btn{display:inline-flex;align-items:center;gap:6px;background:var(--chili);color:#fff;border:none;border-radius:8px;padding:8px 14px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:background .15s;}
+  .tourism-btn:hover{background:#C72F22;}
+  .tourism-btn-en{font-size:9px;color:var(--en);font-style:italic;padding-left:2px;}
+  .divider{height:.5px;background:#E8E5DC;margin:14px 0;}
+  .vocab-lbl-es{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#5F5E5A;margin-bottom:1px;}
+  .vocab-lbl-en{font-size:8.5px;color:var(--en);font-style:italic;margin-bottom:8px;}
+  .vocab-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .vocab-pill{background:#fff;border:.5px solid #E8E5DC;border-radius:8px;padding:7px 10px;}
+  .vocab-en{font-size:12px;font-weight:700;color:#2C2A1E;}
+  .vocab-es{font-size:11px;color:#0F6E56;margin-top:1px;}
+  .vocab-lbl-small{font-size:8.5px;color:var(--en);font-style:italic;}
+
+  footer{background:#2C2A1E;color:#888780;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  .footer-brand{font-family:'Fredoka',sans-serif;color:var(--mango);font-size:15px;}
+  footer ul{list-style:none;display:flex;gap:14px;flex-wrap:wrap;}
+  footer a{color:#888780;text-decoration:none;font-size:12px;transition:color .15s;line-height:1.3;text-align:center;}
+  footer a .en{font-size:8.5px;}
+  footer a:hover{color:var(--turq);}
+  .donate-btn{background:var(--orange);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;}
+  .donate-btn .en{font-size:8.5px;}
+</style>
+<link rel="stylesheet" href="../blog-style.css"/>
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-brand">🍲 SopadePalabras<span class="dot"> * </span><span class="sub">WordSoup</span></a>
+  <ul>
+    <li><a href="../index.html">🏠 Inicio<span class="nav-en">Home</span></a></li>
+    <li><a href="index.html" class="active">🌎 Banderas<span class="nav-en">Flags</span></a></li>
+    <li><a href="../puzzles/index.html">🧩 Juegos<span class="nav-en">Puzzles</span></a></li>
+    <li><a href="../index.html#donar">☕ Donar<span class="nav-en">Donate</span></a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="hero-es-h1">🌎 Banderas de Países</div>
+  <div class="hero-en-h1">Country Flags</div>
+  <p class="hero-es-p">Explora los 25 países y territorios hispanohablantes. Haz clic en cualquier bandera para descubrir datos históricos, turismo y vocabulario.</p>
+  <p class="hero-en-p">Explore all 25 Spanish-speaking countries. Click any flag for weekly history facts, tourism links, and vocabulary.</p>
+  <span class="week-tag">📅 Semana del 12 de mayo, 2026 — Destacado: México / Featured: Mexico</span>
+</div>
+
+<div class="layout">
+  <div class="left-col">
+    <div class="col-hdr-es">25 países y territorios hispanohablantes</div>
+    <div class="col-hdr-en">25 Spanish-speaking countries &amp; territories</div>
+    <div class="search-row">
+      <input type="text" id="flagSearch" placeholder="Buscar un país... / Search a country..." oninput="filterFlags(this.value)" aria-label="Buscar países"/>
+    </div>
+    <div class="flags-grid" id="flagsGrid"></div>
+  </div>
+  <div class="right-col">
+    <div id="factsPanel">
+      <div class="placeholder">
+        <div class="icon">🐱</div>
+        <p class="es-p">¡Haz clic en cualquier bandera para ver los datos históricos de esta semana, el enlace de turismo y vocabulario clave!</p>
+        <p class="en-p">Tap any country flag to see this week's history facts, tourism link, and key vocabulary!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-brand">🍲 SopadePalabras * WordSoup</span>
+  <ul>
+    <li><a href="../privacy.html">Privacidad<span class="en">Privacy</span></a></li>
+    <li><a href="../terms.html">Términos<span class="en">Terms</span></a></li>
+    <li><a href="../about.html">Nosotros<span class="en">About</span></a></li>
+    <li><a href="../contact.html">Contacto<span class="en">Contact</span></a></li>
+  </ul>
+  <button class="donate-btn">☕ Invítanos un Café<span class="en">Buy Me a Coffee</span></button>
+</footer>
+
+<script>
+const COUNTRIES=[
+  {name:"Argentina",es:"Argentina",flag:"🇦🇷",tourism:"https://turismo.gob.ar",facts:[{tagEs:"Persona",tagEn:"Person",textEs:"José de San Martín lideró la independencia de Argentina en 1816 y es reverenciado como el 'Libertador de Argentina, Chile y Perú'.",textEn:"José de San Martín led Argentina to independence in 1816 and is revered as the Liberator of Argentina, Chile, and Peru.",year:"1816"},{tagEs:"Lugar",tagEn:"Place",textEs:"Las Cataratas del Iguazú, que bordean Argentina y Brasil, son más anchas que las del Niágara y Patrimonio de la UNESCO.",textEn:"The Iguazú Falls, straddling Argentina and Brazil, are wider than Niagara Falls and a UNESCO World Heritage Site.",year:"1984"},{tagEs:"Cosa",tagEn:"Thing",textEs:"El tango, nacido en los barrios obreros de Buenos Aires, se convirtió en un fenómeno de baile mundial en la década de 1900.",textEn:"The tango, born in working-class Buenos Aires neighborhoods, became a global dance phenomenon in the early 1900s.",year:"1890s"}],vocab:[{en:"Silver",es:"Plata"},{en:"River",es:"Río"},{en:"Tango",es:"Tango"},{en:"Gaucho",es:"Gaucho"}]},
+  {name:"Bolivia",es:"Bolivia",flag:"🇧🇴",tourism:"https://www.bolivia.travel",facts:[{tagEs:"Lugar",tagEn:"Place",textEs:"El Salar de Uyuni, el salar más grande del mundo, cubre más de 10,000 km² y crea un efecto espejo perfecto después de la lluvia.",textEn:"Salar de Uyuni, the world's largest salt flat, covers over 10,000 km² and creates a perfect mirror effect after rain.",year:"Moderno"},{tagEs:"Persona",tagEn:"Person",textEs:"Simón Bolívar, de quien Bolivia toma su nombre, es uno de los líderes de independencia más celebrados de América Latina.",textEn:"Simón Bolívar, for whom Bolivia is named, is one of Latin America's most celebrated independence leaders.",year:"1825"},{tagEs:"Cosa",tagEn:"Thing",textEs:"Bolivia es uno de solo dos países sin salida al mar en Sudamérica, y su parlamento sesiona en dos ciudades diferentes.",textEn:"Bolivia is one of only two landlocked countries in South America, and its parliament sits in two different cities.",year:"Vigente"}],vocab:[{en:"Salt flat",es:"Salar"},{en:"Llama",es:"Llama"},{en:"Mountain",es:"Montaña"},{en:"Market",es:"Mercado"}]},
+  {name:"Chile",es:"Chile",flag:"🇨🇱",tourism:"https://chile.travel",facts:[{tagEs:"Lugar",tagEn:"Place",textEs:"El desierto de Atacama en el norte de Chile es el desierto no polar más seco de la Tierra — algunas áreas nunca han registrado lluvia.",textEn:"The Atacama Desert in northern Chile is the driest non-polar desert on Earth — some areas have never recorded rainfall.",year:"Vigente"},{tagEs:"Persona",tagEn:"Person",textEs:"El poeta Pablo Neruda ganó el Premio Nobel de Literatura en 1971 y es uno de los íconos culturales más queridos de Chile.",textEn:"Poet Pablo Neruda won the Nobel Prize for Literature in 1971 and is one of Chile's most beloved cultural icons.",year:"1971"},{tagEs:"Cosa",tagEn:"Thing",textEs:"Chile produce más del 80% de las reservas mundiales de litio, lo que lo convierte en un actor clave en la industria global de baterías.",textEn:"Chile produces over 80% of the world's lithium reserves, making it a key player in the global battery industry.",year:"Moderno"}],vocab:[{en:"Desert",es:"Desierto"},{en:"Pepper",es:"Chile"},{en:"Wine",es:"Vino"},{en:"Poet",es:"Poeta"}]},
+  {name:"Colombia",es:"Colombia",flag:"🇨🇴",tourism:"https://colombia.travel",facts:[{tagEs:"Persona",tagEn:"Person",textEs:"Gabriel García Márquez, ganador del Premio Nobel y autor de Cien años de soledad, nació en Aracataca, Colombia.",textEn:"Gabriel García Márquez, Nobel Prize winner and author of One Hundred Years of Solitude, was born in Aracataca, Colombia.",year:"1927"},{tagEs:"Lugar",tagEn:"Place",textEs:"La ciudad amurallada de Cartagena es Patrimonio de la UNESCO, famosa por su colorida arquitectura colonial.",textEn:"Cartagena's walled old city is a UNESCO World Heritage Site, famous for its colorful colonial architecture.",year:"1984"},{tagEs:"Cosa",tagEn:"Thing",textEs:"Colombia es el segundo mayor productor de café del mundo, y la marca Juan Valdez es reconocida globalmente.",textEn:"Colombia is the world's second-largest producer of coffee, and the Juan Valdez brand is recognized globally.",year:"Moderno"}],vocab:[{en:"Coffee",es:"Café"},{en:"Flower",es:"Flor"},{en:"Gold",es:"Oro"},{en:"Coast",es:"Costa"}]},
+  {name:"Costa Rica",es:"Costa Rica",flag:"🇨🇷",tourism:"https://visitcostarica.com",facts:[{tagEs:"Cosa",tagEn:"Thing",textEs:"Costa Rica abolió su ejército en 1948 y redirigió los fondos a educación y salud — una decisión única a nivel mundial.",textEn:"Costa Rica abolished its military in 1948 and redirected funds to education and healthcare.",year:"1948"},{tagEs:"Lugar",tagEn:"Place",textEs:"El volcán Arenal es uno de los más activos de América y un destino de ecoturismo de primer nivel.",textEn:"Arenal Volcano is one of the most active in the Americas and a top ecotourism destination.",year:"Vigente"},{tagEs:"Persona",tagEn:"Person",textEs:"Óscar Arias Sánchez ganó el Premio Nobel de la Paz de 1987 por sus esfuerzos para poner fin a las guerras civiles en Centroamérica.",textEn:"Óscar Arias Sánchez won the 1987 Nobel Peace Prize for his efforts to end Central American civil wars.",year:"1987"}],vocab:[{en:"Peace",es:"Paz"},{en:"Jungle",es:"Selva"},{en:"Frog",es:"Rana"},{en:"Beach",es:"Playa"}]},
+  {name:"Cuba",es:"Cuba",flag:"🇨🇺",tourism:"https://www.cubatravel.cu",facts:[{tagEs:"Lugar",tagEn:"Place",textEs:"La Habana Vieja es Patrimonio de la UNESCO, famosa por su arquitectura barroca y sus coloridos autos americanos clásicos.",textEn:"Old Havana is a UNESCO World Heritage Site, famous for its baroque architecture and classic American cars.",year:"1982"},{tagEs:"Persona",tagEn:"Person",textEs:"José Martí, poeta y revolucionario, es el héroe nacional de Cuba y símbolo del movimiento de independencia.",textEn:"José Martí, poet and revolutionary, is Cuba's national hero and symbol of the independence movement.",year:"1853"},{tagEs:"Cosa",tagEn:"Thing",textEs:"Cuba es el mayor productor mundial de puros enrollados a mano de primera calidad, un arte transmitido por siglos.",textEn:"Cuba is the world's largest producer of premium hand-rolled cigars, an art form passed down for centuries.",year:"Vigente"}],vocab:[{en:"Cigar",es:"Puro"},{en:"Music",es:"Música"},{en:"Sugar",es:"Azúcar"},{en:"Star",es:"Estrella"}]},
+  {name:"Ecuador",es:"Ecuador",flag:"🇪🇨",tourism:"https://ecuador.travel",facts:[{tagEs:"Lugar",tagEn:"Place",textEs:"Las Islas Galápagos, parte de Ecuador, inspiraron la teoría de la evolución de Charles Darwin durante su visita en 1835.",textEn:"The Galápagos Islands, part of Ecuador, inspired Charles Darwin's theory of evolution during his 1835 visit.",year:"1835"},{tagEs:"Cosa",tagEn:"Thing",textEs:"Ecuador se encuentra en el ecuador — el nombre del país literalmente significa 'ecuador' en español.",textEn:"Ecuador sits on the equator — the country's name literally means 'equator' in Spanish.",year:"Vigente"},{tagEs:"Persona",tagEn:"Person",textEs:"Eugenio Espejo fue un escritor, médico y revolucionario del siglo XVIII considerado el primer periodista del Ecuador.",textEn:"Eugenio Espejo was an 18th-century writer, physician, and revolutionary considered the first journalist in Ecuador.",year:"1747"}],vocab:[{en:"Equator",es:"Ecuador"},{en:"Volcano",es:"Volcán"},{en:"Banana",es:"Plátano"},{en:"Bird",es:"Pájaro"}]},
+  {name:"El Salvador",es:"El Salvador",flag:"🇸🇻",tourism:"https://elsalvador.travel",facts:[{tagEs:"Lugar",tagEn:"Place",textEs:"El Salvador es el país más pequeño de Centroamérica pero tiene la mayor densidad de volcanes de la región.",textEn:"El Salvador is the smallest country in Central America but has the highest density of volcanoes.",year:"Vigente"},{tagEs:"Cosa",tagEn:"Thing",textEs:"El Salvador se convirtió en el primer país del mundo en adoptar Bitcoin como moneda de curso legal junto al dólar estadounidense.",textEn:"El Salvador became the first country in the world to adopt Bitcoin as legal tender alongside the US dollar.",year:"2021"},{tagEs:"Persona",tagEn:"Person",textEs:"La poeta Claudia Lars es considerada una de las voces literarias más destacadas de El Salvador y pionera de la poesía modernista.",textEn:"Poet Claudia Lars is considered one of El Salvador's finest literary voices and a pioneer of modernist poetry.",year:"1899"}],vocab:[{en:"Savior",es:"Salvador"},{en:"Corn",es:"Maíz"},{en:"Pupusa",es:"Pupusa"},{en:"Thunder",es:"Trueno"}]},
+  {name:"España",es:"España",flag:"🇪🇸",tourism:"https://spain.info",facts:[{tagEs:"Lugar",tagEn:"Place",textEs:"La Sagrada Família en Barcelona, diseñada por Antoni Gaudí, lleva en construcción desde 1882 y sigue sin terminarse.",textEn:"La Sagrada Família in Barcelona, designed by Antoni Gaudí, has been under construction since 1882 and is still unfinished.",year:"1882"},{tagEs:"Persona",tagEn:"Person",textEs:"Miguel de Cervantes escribió Don Quijote, considerada ampliamente la primera novela moderna y la obra más grande de la literatura española.",textEn:"Miguel de Cervantes wrote Don Quijote, widely considered the first modern novel and the greatest work in Spanish literature.",year:"1605"},{tagEs:"Cosa",tagEn:"Thing",textEs:"España es el mayor productor mundial de aceite de oliva, representando casi la mitad de la producción global.",textEn:"Spain is the world's largest producer of olive oil, accounting for nearly half of global production.",year:"Vigente"}],vocab:[{en:"Olive",es:"Aceituna"},{en:"Bull",es:"Toro"},{en:"Castle",es:"Castillo"},{en:"Sun",es:"Sol"}]},
+  {name:"Guatemala",es:"Guatemala",flag:"🇬🇹",tourism:"https://visitguatemala.com",facts:[{tagEs:"Lugar",tagEn:"Place",textEs:"Tikal es una de las ciudades mayas más grandes jamás descubiertas, con templos que se elevan sobre el dosel de la selva.",textEn:"Tikal is one of the largest Mayan cities ever discovered, with temples rising above the jungle canopy.",year:"~300 d.C."},{tagEs:"Persona",tagEn:"Person",textEs:"Rigoberta Menchú ganó el Premio Nobel de la Paz en 1992 por su defensa de los derechos indígenas en Guatemala.",textEn:"Rigoberta Menchú won the Nobel Peace Prize in 1992 for her advocacy for indigenous rights in Guatemala.",year:"1992"},{tagEs:"Cosa",tagEn:"Thing",textEs:"El quetzal — símbolo nacional de Guatemala — era considerado sagrado por los mayas y da nombre a la moneda.",textEn:"The quetzal bird — Guatemala's national symbol — was considered sacred by the Maya and gives the currency its name.",year:"Vigente"}],vocab:[{en:"Quetzal",es:"Quetzal"},{en:"Pyramid",es:"Pirámide"},{en:"Jade",es:"Jade"},{en:"Corn",es:"Maíz"}]},
+  {name:"Honduras",es:"Honduras",flag:"🇭🇳",tourism:"https://honduras.travel",facts:[{tagEs:"Lugar",tagEn:"Place",textEs:"Copán es uno de los sitios arqueológicos mayas más importantes, famoso por sus elaboradas tallas de piedra y jeroglíficos.",textEn:"Copán is one of the most important Mayan archaeological sites, famous for its ornate stone carvings and hieroglyphs.",year:"~400 d.C."},{tagEs:"Cosa",tagEn:"Thing",textEs:"Honduras tiene la segunda barrera de arrecifes de coral más grande del mundo a lo largo de su costa caribeña.",textEn:"Honduras has the second-largest barrier reef in the world along its Caribbean coast.",year:"Vigente"},{tagEs:"Persona",tagEn:"Person",textEs:"Lempira fue un cacique indígena del siglo XVI que resistió la conquista española — ahora inmortalizado en la moneda.",textEn:"Lempira was a 16th-century indigenous chieftain who resisted the Spanish conquest — now immortalized on the currency.",year:"1530s"}],vocab:[{en:"Reef",es:"Arrecife"},{en:"Parrot",es:"Loro"},{en:"Silver",es:"Plata"},{en:"Valley",es:"Valle"}]},
+  {name:"México",es:"México",flag:"🇲🇽",tourism:"https://visitmexico.com",facts:[{tagEs:"Persona",tagEn:"Person",textEs:"Frida Kahlo, nacida en Coyoacán, se convirtió en una de las artistas más reconocidas del mundo, celebrada por sus vibrantes autorretratos.",textEn:"Frida Kahlo, born in Coyoacán, became one of the world's most recognized artists, celebrated for her vibrant self-portraits.",year:"1907"},{tagEs:"Lugar",tagEn:"Place",textEs:"La pirámide El Castillo de Chichén Itzá está alineada tan precisamente que en cada equinoccio, una sombra de serpiente baja por sus escaleras.",textEn:"Chichen Itza's El Castillo pyramid is aligned so precisely that on each equinox, a serpent shadow slithers down its stairs.",year:"~800 d.C."},{tagEs:"Cosa",tagEn:"Thing",textEs:"El chocolate se origina en México — los antiguos mayas y aztecas consumían cacao como bebida ceremonial amarga.",textEn:"Chocolate originates in Mexico — the ancient Maya and Aztecs consumed cacao as a bitter ceremonial drink.",year:"~1500 a.C."}],vocab:[{en:"Chocolate",es:"Chocolate"},{en:"Cactus",es:"Cactus"},{en:"Eagle",es:"Águila"},{en:"Temple",es:"Templo"}]},
+  {name:"Nicaragua",es:"Nicaragua",flag:"🇳🇮",tourism:"https://visitnicaragua.us",facts:[{tagEs:"Lugar",tagEn:"Place",textEs:"El lago de Nicaragua es el único lago de agua dulce del mundo que contiene animales oceánicos, incluidos tiburones y peces sierra.",textEn:"Lake Nicaragua is the only freshwater lake in the world to contain oceanic animals including sharks and sawfish.",year:"Vigente"},{tagEs:"Persona",tagEn:"Person",textEs:"Rubén Darío es considerado el padre del modernismo en la poesía de lengua española, influyendo en generaciones de escritores.",textEn:"Rubén Darío is considered the father of modernismo in Spanish-language poetry, influencing generations of writers.",year:"1867"},{tagEs:"Cosa",tagEn:"Thing",textEs:"Nicaragua es el país más grande de Centroamérica pero también uno de los menos densamente poblados.",textEn:"Nicaragua is the largest country in Central America but also one of the least densely populated.",year:"Vigente"}],vocab:[{en:"Lake",es:"Lago"},{en:"Shark",es:"Tiburón"},{en:"Poem",es:"Poema"},{en:"Wind",es:"Viento"}]},
+  {name:"Panamá",es:"Panamá",flag:"🇵🇦",tourism:"https://visitpanama.com",facts:[{tagEs:"Lugar",tagEn:"Place",textEs:"El Canal de Panamá, que conecta los océanos Atlántico y Pacífico, es una de las mayores hazañas de ingeniería de la historia.",textEn:"The Panama Canal, connecting the Atlantic and Pacific Oceans, is one of the greatest engineering feats in history.",year:"1914"},{tagEs:"Cosa",tagEn:"Thing",textEs:"Panamá es el único lugar de la Tierra donde puedes ver el sol salir sobre el Pacífico y ponerse sobre el Atlántico.",textEn:"Panama is the only place on Earth where you can watch the sun rise over the Pacific and set over the Atlantic.",year:"Vigente"},{tagEs:"Persona",tagEn:"Person",textEs:"Manuel Amador Guerrero se convirtió en el primer presidente de Panamá tras la independencia de Colombia en 1903.",textEn:"Manuel Amador Guerrero became Panama's first president after independence from Colombia in 1903.",year:"1903"}],vocab:[{en:"Canal",es:"Canal"},{en:"Bridge",es:"Puente"},{en:"Hat",es:"Sombrero"},{en:"Ship",es:"Barco"}]},
+  {name:"Paraguay",es:"Paraguay",flag:"🇵🇾",tourism:"https://senatur.gov.py",facts:[{tagEs:"Cosa",tagEn:"Thing",textEs:"Paraguay es uno de solo dos países sin salida al mar en Sudamérica — el otro es Bolivia.",textEn:"Paraguay is one of only two landlocked countries in South America — the other is Bolivia.",year:"Vigente"},{tagEs:"Lugar",tagEn:"Place",textEs:"Las Misiones Jesuíticas de los Guaraníes en Paraguay son Patrimonio de la UNESCO del siglo XVII.",textEn:"The Jesuit Missions of the Guaraní in Paraguay are a UNESCO World Heritage Site from the 17th century.",year:"1609"},{tagEs:"Persona",tagEn:"Person",textEs:"Augusto Roa Bastos escribió Yo el Supremo, una de las novelas más celebradas de América Latina del siglo XX.",textEn:"Augusto Roa Bastos wrote Yo el Supremo, one of Latin America's most celebrated 20th-century novels.",year:"1917"}],vocab:[{en:"River",es:"Río"},{en:"Tea",es:"Yerba mate"},{en:"Harp",es:"Arpa"},{en:"Land",es:"Tierra"}]},
+  {name:"Perú",es:"Perú",flag:"🇵🇪",tourism:"https://peru.travel",facts:[{tagEs:"Lugar",tagEn:"Place",textEs:"Machu Picchu, construida por el Imperio Inca en lo alto de los Andes, era desconocida para el mundo exterior hasta 1911.",textEn:"Machu Picchu, built by the Inca Empire high in the Andes, was unknown to the outside world until 1911.",year:"~1450"},{tagEs:"Persona",tagEn:"Person",textEs:"Túpac Amaru II lideró el levantamiento indígena más grande contra el dominio colonial español en el siglo XVIII.",textEn:"Túpac Amaru II led the largest indigenous uprising against Spanish colonial rule in the 18th century.",year:"1780"},{tagEs:"Cosa",tagEn:"Thing",textEs:"Perú es considerado el origen de la papa — hoy en día todavía se cultivan allí más de 3,000 variedades.",textEn:"Peru is considered the origin of the potato — over 3,000 varieties are still grown there today.",year:"Vigente"}],vocab:[{en:"Gold",es:"Oro"},{en:"Potato",es:"Papa"},{en:"Condor",es:"Cóndor"},{en:"Mountain",es:"Montaña"}]},
+  {name:"Puerto Rico",es:"Puerto Rico",flag:"🇵🇷",tourism:"https://www.discoverpuertorico.com",facts:[{tagEs:"Lugar",tagEn:"Place",textEs:"El fuerte El Morro en el Viejo San Juan ha protegido el puerto de Puerto Rico desde 1539 y es Patrimonio de la UNESCO.",textEn:"El Morro fortress in Old San Juan has guarded Puerto Rico's harbor since 1539 and is a UNESCO World Heritage Site.",year:"1539"},{tagEs:"Persona",tagEn:"Person",textEs:"Julia de Burgos es una de las más grandes poetas de Puerto Rico, celebrada por sus versos apasionados sobre identidad y libertad.",textEn:"Julia de Burgos is one of Puerto Rico's greatest poets, celebrated for her passionate verses about identity and freedom.",year:"1914"},{tagEs:"Cosa",tagEn:"Thing",textEs:"Puerto Rico es un territorio de EE.UU. — sus residentes son ciudadanos estadounidenses pero no pueden votar en elecciones presidenciales.",textEn:"Puerto Rico is a US territory — its residents are US citizens but cannot vote in presidential elections.",year:"1917"}],vocab:[{en:"Rich port",es:"Puerto Rico"},{en:"Sun",es:"Sol"},{en:"Coquí",es:"Coquí"},{en:"Flag",es:"Bandera"}]},
+  {name:"Rep. Dominicana",es:"Rep. Dominicana",flag:"🇩🇴",tourism:"https://www.godominicanrepublic.com",facts:[{tagEs:"Lugar",tagEn:"Place",textEs:"Santo Domingo es la ciudad europea de ocupación continua más antigua de América, fundada en 1498.",textEn:"Santo Domingo is the oldest continuously inhabited European city in the Americas, founded in 1498.",year:"1498"},{tagEs:"Cosa",tagEn:"Thing",textEs:"La República Dominicana comparte la isla de La Española con Haití — la única isla caribeña dividida entre dos naciones.",textEn:"The Dominican Republic shares the island of Hispaniola with Haiti — the only Caribbean island split between two nations.",year:"Vigente"},{tagEs:"Persona",tagEn:"Person",textEs:"Juan Pablo Duarte fundó la República Dominicana en 1844 y es celebrado como el Padre de la Nación.",textEn:"Juan Pablo Duarte founded the Dominican Republic in 1844 and is celebrated as the Father of the Nation.",year:"1844"}],vocab:[{en:"Island",es:"Isla"},{en:"Palm tree",es:"Palma"},{en:"Dance",es:"Baile"},{en:"Baseball",es:"Béisbol"}]},
+  {name:"Uruguay",es:"Uruguay",flag:"🇺🇾",tourism:"https://turismo.gub.uy",facts:[{tagEs:"Cosa",tagEn:"Thing",textEs:"Uruguay fue el primer país de América Latina en legalizar el matrimonio entre personas del mismo sexo y la marihuana recreativa.",textEn:"Uruguay was the first country in Latin America to legalize same-sex marriage and recreational marijuana.",year:"2013"},{tagEs:"Lugar",tagEn:"Place",textEs:"Punta del Este es una de las ciudades turísticas más glamorosas de Sudamérica.",textEn:"Punta del Este is one of South America's most glamorous resort cities.",year:"Moderno"},{tagEs:"Persona",tagEn:"Person",textEs:"José Mujica, presidente 2010–2015, donó la mayor parte de su salario a la caridad y vivió en una humilde granja.",textEn:"President José Mujica (2010–2015) donated most of his salary to charity and lived on a humble farm.",year:"2010"}],vocab:[{en:"River",es:"Río"},{en:"Gaucho",es:"Gaucho"},{en:"Mate",es:"Mate"},{en:"Wool",es:"Lana"}]},
+  {name:"Venezuela",es:"Venezuela",flag:"🇻🇪",tourism:"https://venezuela.travel",facts:[{tagEs:"Lugar",tagEn:"Place",textEs:"El Salto Ángel en Venezuela es la cascada sin interrupciones más alta del mundo, con una caída de 979 metros.",textEn:"Angel Falls in Venezuela is the world's highest uninterrupted waterfall, plunging 979 meters.",year:"1933"},{tagEs:"Persona",tagEn:"Person",textEs:"Simón Bolívar, nacido en Caracas, liberó a Venezuela, Colombia, Ecuador, Perú y Bolivia del dominio español.",textEn:"Simón Bolívar, born in Caracas, liberated Venezuela, Colombia, Ecuador, Peru, and Bolivia from Spanish rule.",year:"1783"},{tagEs:"Cosa",tagEn:"Thing",textEs:"Venezuela tiene las mayores reservas de petróleo comprobadas del mundo.",textEn:"Venezuela has the world's largest proven oil reserves.",year:"Vigente"}],vocab:[{en:"Waterfall",es:"Cascada"},{en:"Oil",es:"Petróleo"},{en:"Tepui",es:"Tepui"},{en:"Angel",es:"Ángel"}]}
+];
+
+const sorted=[...COUNTRIES].sort((a,b)=>a.name.localeCompare(b.name,'es'));
+
+function renderFlags(list){
+  document.getElementById('flagsGrid').innerHTML=list.map(c=>{
+    const id='fc-'+c.name.replace(/[.\s]/g,'_');
+    return`<div class="flag-card" id="${id}" onclick="showFacts('${c.name.replace(/'/g,"\\'")}')">
+      <span class="flag-emoji">${c.flag}</span>
+      <div class="flag-name-es">${c.name}</div>
+      <div class="flag-name-en">${c.es}</div>
+    </div>`;
+  }).join('');
+}
+
+function filterFlags(val){
+  const q=val.toLowerCase();
+  renderFlags(sorted.filter(c=>c.name.toLowerCase().includes(q)||c.es.toLowerCase().includes(q)));
+}
+
+function showFacts(name){
+  const c=sorted.find(x=>x.name===name);if(!c)return;
+  document.querySelectorAll('.flag-card').forEach(el=>el.classList.remove('active'));
+  const el=document.getElementById('fc-'+name.replace(/[.\s]/g,'_'));
+  if(el)el.classList.add('active');
+
+  const tagClass={Persona:'tag-person',Lugar:'tag-place',Cosa:'tag-thing'};
+  const factsHTML=c.facts.map(f=>`
+    <div class="fact-card ${tagClass[f.tagEs]||'tag-thing'}">
+      <span class="fact-tag-es">${f.tagEs}</span><span class="fact-tag-en">${f.tagEn}</span>
+      <div class="fact-text-es">${f.textEs}</div>
+      <div class="fact-text-en">${f.textEn}</div>
+      <div class="fact-year">${f.year}</div>
+    </div>`).join('');
+
+  const vocabHTML=c.vocab.map(v=>`
+    <div class="vocab-pill">
+      <div class="vocab-en">${v.en} <span class="vocab-lbl-small">English</span></div>
+      <div class="vocab-es">${v.es} <span style="font-size:8.5px;color:var(--en);font-style:italic;">Español</span></div>
+    </div>`).join('');
+
+  document.getElementById('factsPanel').innerHTML=`
+    <div class="facts-hdr">
+      <span class="facts-flag">${c.flag}</span>
+      <div><div class="facts-name-es">${c.name}</div><div class="facts-name-en">${c.es}</div></div>
+    </div>
+    <div class="facts-section-lbl-es">📅 Datos históricos de esta semana</div>
+    <div class="facts-section-lbl-en">This week's history facts</div>
+    ${factsHTML}
+    <div class="tourism-wrap">
+      <a class="tourism-btn" href="${c.tourism}" target="_blank" rel="noopener">🌐 Sitio oficial de turismo</a>
+      <span class="tourism-btn-en">Official tourism website</span>
+    </div>
+    <div class="divider"></div>
+    <div class="vocab-lbl-es">📚 Vocabulario clave</div>
+    <div class="vocab-lbl-en">Key vocabulary</div>
+    <div class="vocab-grid">${vocabHTML}</div>`;
+}
+
+renderFlags(sorted);
+</script>
+
+<div id="blog-bubbles-mount"></div>
+<script src="../blog-bubbles.js"></script>
+</body>
+</html>

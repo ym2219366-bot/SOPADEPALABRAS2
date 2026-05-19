@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Blog — SopadePalabras * WordSoup</title>
+<meta name="description" content="Artículos sobre palabras en español, juegos de idiomas, cultura hispana y más. / Articles about Spanish words, language games, Hispanic culture and more."/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../blog-style.css"/>
+<style>
+.blog-index-hero{background:linear-gradient(160deg,#FFF8EE,#FFEFD6 60%,#E8F8F6);padding:2.5rem 1.5rem 2rem;text-align:center;border-bottom:2px solid #E8E5DC;}
+.bi-h1{font-family:'Fredoka',sans-serif;font-size:clamp(24px,5vw,36px);font-weight:600;color:var(--chili);margin-bottom:4px;}
+.bi-h1 span{color:var(--turq);}
+.bi-sub-es{font-size:15px;color:#5F5E5A;margin-bottom:2px;}
+.bi-sub-en{font-size:12px;color:var(--en);font-style:italic;}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;max-width:1000px;margin:2.5rem auto;padding:0 1.5rem 1rem;}
+.blog-card{background:#fff;border:1.5px solid #E8E5DC;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:all .2s;}
+.blog-card:hover{border-color:var(--mango);box-shadow:0 8px 28px rgba(245,166,35,.18);transform:translateY(-4px);}
+.bc-cover{height:160px;display:flex;align-items:center;justify-content:center;font-size:64px;border-bottom:1.5px solid #F0EDE4;}
+.bc-body{padding:16px;flex:1;display:flex;flex-direction:column;}
+.bc-tag{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;padding:2px 9px;border-radius:10px;display:inline-block;margin-bottom:8px;align-self:flex-start;}
+.bc-title-es{font-family:'Fredoka',sans-serif;font-size:18px;font-weight:600;color:#2C2A1E;line-height:1.3;margin-bottom:3px;}
+.bc-title-en{font-size:10.5px;color:var(--en);font-style:italic;line-height:1.35;margin-bottom:10px;flex:1;}
+.bc-read{background:var(--chili);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-family:'Fredoka',sans-serif;font-size:14px;font-weight:600;cursor:pointer;display:block;text-align:center;text-decoration:none;transition:background .15s;}
+.bc-read:hover{background:#C72F22;}
+.bc-read-en{font-size:9px;font-style:italic;opacity:.85;display:block;}
+</style>
+</head>
+<body>
+<nav class="blog-nav">
+  <a href="../index.html" class="nav-brand">🍲 SopadePalabras <span class="dot">*</span> <span class="sub">WordSoup</span></a>
+  <ul>
+    <li><a href="../index.html">Inicio<span class="nav-en">Home</span></a></li>
+    <li><a href="../flags/index.html">Banderas<span class="nav-en">Flags</span></a></li>
+    <li><a href="../puzzles/index.html">Juegos<span class="nav-en">Puzzles</span></a></li>
+    <li><a href="index.html" class="active">Blog</a></li>
+  </ul>
+</nav>
+
+<div class="blog-index-hero">
+  <div class="bi-h1">📖 El <span>Blog</span></div>
+  <p class="bi-sub-es">Artículos, consejos y curiosidades sobre el español, los juegos de palabras y la cultura hispana</p>
+  <p class="bi-sub-en">Articles, tips and curiosities about Spanish, word games, and Hispanic culture</p>
+</div>
+
+<div class="blog-grid">
+
+  <a href="10-palabras-espanol.html" class="blog-card">
+    <div class="bc-cover" style="background:linear-gradient(135deg,#FFF3DE,#FFE0A0);">🔤</div>
+    <div class="bc-body">
+      <span class="bc-tag tag-learn">Aprender / Learn</span>
+      <div class="bc-title-es">10 Palabras Españolas Que Cambiarán Tu Vida</div>
+      <div class="bc-title-en">10 Spanish Words That Will Change Your Life</div>
+      <span class="bc-read">¡Leer ahora! <span class="bc-read-en">Read now</span></span>
+    </div>
+  </a>
+
+  <a href="scrabble-espanol.html" class="blog-card">
+    <div class="bc-cover" style="background:linear-gradient(135deg,#E8F8F6,#B2EDE8);">🎲</div>
+    <div class="bc-body">
+      <span class="bc-tag tag-game">Juego / Game</span>
+      <div class="bc-title-es">Scrabble en Español: Trucos Para Ganar Siempre</div>
+      <div class="bc-title-en">Spanish Scrabble: Tricks to Always Win</div>
+      <span class="bc-read">¡Leer ahora! <span class="bc-read-en">Read now</span></span>
+    </div>
+  </a>
+
+  <a href="palabras-mas-largas.html" class="blog-card">
+    <div class="bc-cover" style="background:linear-gradient(135deg,#FBEAF0,#F7C5D8);">📏</div>
+    <div class="bc-body">
+      <span class="bc-tag tag-fun">Curioso / Fun</span>
+      <div class="bc-title-es">Las Palabras Más Largas del Español — ¡Son Monstruosas!</div>
+      <div class="bc-title-en">The Longest Words in Spanish — They're Monsters!</div>
+      <span class="bc-read">¡Leer ahora! <span class="bc-read-en">Read now</span></span>
+    </div>
+  </a>
+
+  <a href="wordle-espanol.html" class="blog-card">
+    <div class="bc-cover" style="background:linear-gradient(135deg,#F3FBDE,#C8EF88);">🟩</div>
+    <div class="bc-body">
+      <span class="bc-tag tag-game">Juego / Game</span>
+      <div class="bc-title-es">Cómo Ganar Wordle en Español en 3 Intentos</div>
+      <div class="bc-title-en">How to Win Spanish Wordle in 3 Tries</div>
+      <span class="bc-read">¡Leer ahora! <span class="bc-read-en">Read now</span></span>
+    </div>
+  </a>
+
+  <a href="adultos-mayores-palabras.html" class="blog-card">
+    <div class="bc-cover" style="background:linear-gradient(135deg,#EEF3FF,#BDD0FF);">🧓</div>
+    <div class="bc-body">
+      <span class="bc-tag tag-tips">Consejos / Tips</span>
+      <div class="bc-title-es">Juegos de Palabras Para Mantener la Mente Activa a Cualquier Edad</div>
+      <div class="bc-title-en">Word Games to Keep the Mind Sharp at Any Age</div>
+      <span class="bc-read">¡Leer ahora! <span class="bc-read-en">Read now</span></span>
+    </div>
+  </a>
+
+  <a href="autism-palabras.html" class="blog-card">
+    <div class="bc-cover" style="background:linear-gradient(135deg,#FFF3DE,#FFD580);">🌈</div>
+    <div class="bc-body">
+      <span class="bc-tag tag-tips">Consejos / Tips</span>
+      <div class="bc-title-es">Juegos de Letras y Autismo: Una Herramienta Poderosa</div>
+      <div class="bc-title-en">Letter Games &amp; Autism: A Powerful Learning Tool</div>
+      <span class="bc-read">¡Leer ahora! <span class="bc-read-en">Read now</span></span>
+    </div>
+  </a>
+
+  <a href="gato-palabras.html" class="blog-card">
+    <div class="bc-cover" style="background:linear-gradient(135deg,#FBEAF0,#F9A8C9);">🐱</div>
+    <div class="bc-body">
+      <span class="bc-tag tag-fun">Curioso / Fun</span>
+      <div class="bc-title-es">¿Por Qué Los Gatos Se Llaman Gatos? Historia de Palabras de Animales</div>
+      <div class="bc-title-en">Why Are Cats Called "Gatos"? Animal Word Histories</div>
+      <span class="bc-read">¡Leer ahora! <span class="bc-read-en">Read now</span></span>
+    </div>
+  </a>
+
+  <a href="comodines-scrabble.html" class="blog-card">
+    <div class="bc-cover" style="background:linear-gradient(135deg,#E8F8F6,#7FE3D8);">⭐</div>
+    <div class="bc-body">
+      <span class="bc-tag tag-game">Juego / Game</span>
+      <div class="bc-title-es">El Poder Secreto del Comodín: Guía Definitiva</div>
+      <div class="bc-title-en">The Secret Power of the Wildcard: The Ultimate Guide</div>
+      <span class="bc-read">¡Leer ahora! <span class="bc-read-en">Read now</span></span>
+    </div>
+  </a>
+
+  <a href="spanglish.html" class="blog-card">
+    <div class="bc-cover" style="background:linear-gradient(135deg,#FFF3DE,#F9C46B);">🇺🇸🇲🇽</div>
+    <div class="bc-body">
+      <span class="bc-tag tag-culture">Cultura / Culture</span>
+      <div class="bc-title-es">Spanglish: Cuando Dos Idiomas Se Enamoran</div>
+      <div class="bc-title-en">Spanglish: When Two Languages Fall in Love</div>
+      <span class="bc-read">¡Leer ahora! <span class="bc-read-en">Read now</span></span>
+    </div>
+  </a>
+
+  <a href="sopa-de-letras-historia.html" class="blog-card">
+    <div class="bc-cover" style="background:linear-gradient(135deg,#F3FBDE,#AEDE60);">📜</div>
+    <div class="bc-body">
+      <span class="bc-tag tag-culture">Cultura / Culture</span>
+      <div class="bc-title-es">¿Quién Inventó la Sopa de Letras? La Historia Sorprendente</div>
+      <div class="bc-title-en">Who Invented the Word Search? The Surprising Story</div>
+      <span class="bc-read">¡Leer ahora! <span class="bc-read-en">Read now</span></span>
+    </div>
+  </a>
+
+</div>
+
+<div id="blog-bubbles-mount"></div>
+<script src="../blog-bubbles.js"></script>
+<footer class="blog-footer">
+  <span class="footer-brand">🍲 SopadePalabras * WordSoup</span>
+  <ul>
+    <li><a href="../privacy.html">Privacidad / Privacy</a></li>
+    <li><a href="../terms.html">Términos / Terms</a></li>
+    <li><a href="../about.html">Nosotros / About</a></li>
+  </ul>
+</footer>
+</body>
+</html>
